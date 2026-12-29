@@ -1,0 +1,6 @@
+{
+  "name": "UK's First Choice Property Solutions",
+  "description": "Roofing, roof repairs, guttering, fascias, property maintenance, loft conversions, and extensions across Cardiff, Wales and surrounding areas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
