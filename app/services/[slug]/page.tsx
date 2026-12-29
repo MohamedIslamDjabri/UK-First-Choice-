@@ -8,13 +8,13 @@ import {
   getServiceBySlug,
 } from '@/Constants/data';
 import { SmartImage } from '@/components/SmartImage';
+import { PageHeroBackground } from '@/components/PageHeroBackground';
 import { CtaBanner } from '@/components/CtaBanner';
 import {
   AccentRule,
   FadeIn,
   HeroReveal,
   ImageReveal,
-  ParallaxFrame,
   StaggerGroup,
   StaggerItem,
 } from '@/components/MotionPrimitives';
@@ -51,77 +51,50 @@ export default async function ServiceDetailPage({
     notFound();
   }
 
-  const { servicesPage, company, services } = SITE_DATA;
+  const { servicesPage, company, services, innerPageHeroes } = SITE_DATA;
   const relatedProjects = getRelatedProjectsForService(service.slug);
   const otherServices = services.filter((s) => s.slug !== service.slug).slice(0, 3);
-  const isDarkHero =
-    service.layoutVariant === 'slate' ||
-    service.layoutVariant === 'loft' ||
-    service.layoutVariant === 'extension';
 
   return (
     <>
-      {/* Bespoke hero tone & layout per service variant */}
-      <section
-        className={
-          isDarkHero
-            ? 'bg-deep-navy text-pure-white py-12 lg:py-18 overflow-hidden'
-            : 'bg-pure-white text-deep-navy py-12 lg:py-18 border-b border-light-outline-variant/80 overflow-hidden'
-        }
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <HeroReveal delay={0.02} y={8}>
-            <Link
-              href="/services"
-              className={
-                isDarkHero
-                  ? 'group inline-flex items-center gap-1.5 text-sm font-medium text-pure-white/80 hover:text-bright-orange transition-colors mb-6'
-                  : 'group inline-flex items-center gap-1.5 text-sm font-medium text-deep-navy hover:text-light-accent-text transition-colors mb-6'
-              }
-            >
-              <ArrowLeft
-                className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:-translate-x-1"
-                aria-hidden="true"
-              />
-              <span>{servicesPage.serviceDetail.backLabel}</span>
-            </Link>
-          </HeroReveal>
+      {/* Full-width static photographic hero unique to each service */}
+      <section aria-label={service.title}>
+        <PageHeroBackground
+          src={service.image || innerPageHeroes.serviceDefaults.fallbackImage}
+          objectPosition="center 45%"
+          overlayOpacity={innerPageHeroes.serviceDefaults.overlayOpacity}
+          contentClassName="py-14 lg:py-20"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <HeroReveal delay={0.02} y={8}>
+              <Link
+                href="/services"
+                className="group inline-flex items-center gap-1.5 text-sm font-medium text-pure-white/85 hover:text-bright-orange transition-colors mb-6"
+              >
+                <ArrowLeft
+                  className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:-translate-x-1"
+                  aria-hidden="true"
+                />
+                <span>{servicesPage.serviceDetail.backLabel}</span>
+              </Link>
+            </HeroReveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-6">
+            <div className="max-w-3xl">
               <HeroReveal delay={0.06} y={10}>
                 <div className="inline-flex items-center gap-3 mb-3">
                   <AccentRule mode="mount" delay={0.14} className="w-8 h-[2px]" />
-                  <p
-                    className={
-                      isDarkHero
-                        ? 'text-xs font-semibold uppercase tracking-[0.06em] text-bright-orange'
-                        : 'text-xs font-semibold uppercase tracking-[0.06em] text-light-accent-text'
-                    }
-                  >
+                  <p className="text-xs font-semibold uppercase tracking-[0.06em] text-bright-orange">
                     {service.indexLabel} · {service.categoryLabel}
                   </p>
                 </div>
               </HeroReveal>
               <HeroReveal delay={0.14} y={18}>
-                <h1
-                  className={
-                    isDarkHero
-                      ? 'font-display text-[36px] sm:text-[46px] lg:text-[50px] leading-[1.1] text-pure-white'
-                      : 'font-display text-[36px] sm:text-[46px] lg:text-[50px] leading-[1.1] text-deep-navy'
-                  }
-                >
+                <h1 className="font-display text-[36px] sm:text-[46px] lg:text-[52px] leading-[1.1] text-pure-white">
                   {service.title}
                 </h1>
               </HeroReveal>
               <HeroReveal delay={0.24} y={14}>
-                <p
-                  className={
-                    isDarkHero
-                      ? 'mt-5 text-[16px] sm:text-[17px] leading-[1.65] text-pure-white/85 max-w-xl'
-                      : 'mt-5 text-[16px] sm:text-[17px] leading-[1.65] text-dark-grey max-w-xl'
-                  }
-                >
+                <p className="mt-5 text-[16px] sm:text-[17px] leading-[1.65] text-pure-white/88 max-w-2xl">
                   {service.intro}
                 </p>
               </HeroReveal>
@@ -130,7 +103,7 @@ export default async function ServiceDetailPage({
                 <HeroReveal delay={0.32} y={12}>
                   <Link
                     href={`/get-a-quote?service=${encodeURIComponent(service.slug)}`}
-                    className="btn-motion group inline-flex items-center justify-center gap-2 bg-bright-orange hover:bg-bright-orange-hover text-deep-navy font-semibold text-sm sm:text-[15px] px-6 py-3 rounded shadow-[0_4px_14px_rgba(245,130,32,0.24)] whitespace-nowrap"
+                    className="btn-motion group inline-flex items-center justify-center gap-2 bg-bright-orange hover:bg-bright-orange-hover text-deep-navy font-semibold text-sm sm:text-[15px] px-6 py-3 rounded shadow-[0_4px_14px_rgba(245,130,32,0.28)] whitespace-nowrap"
                   >
                     <span>{servicesPage.serviceDetail.ctaPrimaryLabel}</span>
                     <ArrowRight
@@ -142,11 +115,7 @@ export default async function ServiceDetailPage({
                 <HeroReveal delay={0.4} y={12}>
                   <a
                     href={company.phoneHref}
-                    className={
-                      isDarkHero
-                        ? 'btn-motion group inline-flex items-center gap-2 border border-pure-white/30 hover:bg-pure-white/10 text-pure-white font-mono text-[13px] font-medium px-5 py-3 rounded tabular-nums whitespace-nowrap'
-                        : 'btn-motion group inline-flex items-center gap-2 bg-deep-navy hover:bg-deep-navy-dark text-pure-white font-mono text-[13px] font-medium px-5 py-3 rounded tabular-nums whitespace-nowrap'
-                    }
+                    className="btn-motion group inline-flex items-center gap-2 bg-pure-white/12 hover:bg-pure-white/22 border border-pure-white/35 backdrop-blur-sm text-pure-white font-mono text-[13px] font-medium px-5 py-3 rounded tabular-nums whitespace-nowrap"
                   >
                     <Phone
                       className="w-4 h-4 text-bright-orange shrink-0 transition-transform duration-200 group-hover:-rotate-12"
@@ -159,31 +128,8 @@ export default async function ServiceDetailPage({
                 </HeroReveal>
               </div>
             </div>
-
-            <div className="lg:col-span-6">
-              <ImageReveal
-                mode="mount"
-                delay={0.18}
-                className={
-                  isDarkHero
-                    ? 'rounded-md border border-pure-white/20'
-                    : 'rounded-md border border-light-outline-variant shadow-[0_10px_28px_rgba(9,38,83,0.07)]'
-                }
-              >
-                <ParallaxFrame offset={12} className="h-72 sm:h-96 lg:h-[420px] w-full">
-                  <SmartImage
-                    src={service.image}
-                    alt={service.imageAlt}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover hero-ambient-zoom"
-                  />
-                </ParallaxFrame>
-              </ImageReveal>
-            </div>
           </div>
-        </div>
+        </PageHeroBackground>
       </section>
 
       {/* Detailed Content & Included Scope */}

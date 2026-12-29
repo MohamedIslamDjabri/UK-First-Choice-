@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { SITE_DATA } from '@/Constants/data';
 import { SmartImage } from '@/components/SmartImage';
+import { PageHeroBackground } from '@/components/PageHeroBackground';
 import { CtaBanner } from '@/components/CtaBanner';
 import {
   AccentRule,
@@ -23,47 +24,34 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-pure-white py-14 lg:py-20 border-b border-light-outline-variant/80 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-6">
-            <HeroReveal delay={0.04} y={10}>
-              <div className="inline-flex items-center gap-3 mb-3">
-                <AccentRule mode="mount" delay={0.12} className="w-8 h-[2px]" />
-                <p className="text-xs font-semibold uppercase tracking-[0.06em] text-light-accent-text">
-                  {about.hero.eyebrow}
+      <section aria-label={about.hero.eyebrow}>
+        <PageHeroBackground
+          {...SITE_DATA.innerPageHeroes.about}
+          contentClassName="py-16 lg:py-22"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <div className="max-w-3xl">
+              <HeroReveal delay={0.04} y={10}>
+                <div className="inline-flex items-center gap-3 mb-3">
+                  <AccentRule mode="mount" delay={0.12} className="w-8 h-[2px]" />
+                  <p className="text-xs font-semibold uppercase tracking-[0.06em] text-bright-orange">
+                    {about.hero.eyebrow}
+                  </p>
+                </div>
+              </HeroReveal>
+              <HeroReveal delay={0.12} y={18}>
+                <h1 className="font-display text-[36px] sm:text-[46px] lg:text-[52px] leading-[1.1] text-pure-white">
+                  {about.hero.heading}
+                </h1>
+              </HeroReveal>
+              <HeroReveal delay={0.22} y={14}>
+                <p className="mt-5 text-[16px] sm:text-[17px] leading-[1.65] text-pure-white/88 max-w-2xl">
+                  {about.hero.subheading}
                 </p>
-              </div>
-            </HeroReveal>
-            <HeroReveal delay={0.12} y={18}>
-              <h1 className="font-display text-[36px] sm:text-[46px] lg:text-[50px] leading-[1.1] text-deep-navy">
-                {about.hero.heading}
-              </h1>
-            </HeroReveal>
-            <HeroReveal delay={0.22} y={14}>
-              <p className="mt-5 text-[16px] sm:text-[17px] leading-[1.65] text-dark-grey max-w-xl">
-                {about.hero.subheading}
-              </p>
-            </HeroReveal>
+              </HeroReveal>
+            </div>
           </div>
-          <div className="lg:col-span-6">
-            <ImageReveal
-              mode="mount"
-              delay={0.16}
-              className="rounded-md border border-light-outline-variant shadow-[0_10px_28px_rgba(9,38,83,0.07)]"
-            >
-              <ParallaxFrame offset={12} className="h-72 sm:h-96 lg:h-[400px] w-full">
-                <SmartImage
-                  src={about.hero.image}
-                  alt={about.hero.imageAlt}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover hero-ambient-zoom"
-                />
-              </ParallaxFrame>
-            </ImageReveal>
-          </div>
-        </div>
+        </PageHeroBackground>
       </section>
 
       {/* Company Introduction */}

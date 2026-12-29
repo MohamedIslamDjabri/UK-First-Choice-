@@ -118,6 +118,24 @@
   }
 }
 
+@keyframes kenBurnsZoom {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(var(--kb-scale, 1.08)) translate3d(-0.8%, -0.5%, 0);
+  }
+}
+
+@keyframes kenBurnsZoomAlt {
+  0% {
+    transform: scale(var(--kb-scale, 1.08)) translate3d(0.7%, -0.3%, 0);
+  }
+  100% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+}
+
 @layer utilities {
   .btn-motion {
     transition-property: transform, background-color, border-color, color, box-shadow;
@@ -205,6 +223,24 @@
   .hero-ambient-zoom {
     animation: heroSlowDrift 18s ease-out forwards;
   }
+
+  .ken-burns-active {
+    animation-name: kenBurnsZoom;
+    animation-timing-function: ease-out;
+    animation-fill-mode: forwards;
+    will-change: transform;
+  }
+
+  .ken-burns-active-alt {
+    animation-name: kenBurnsZoomAlt;
+    animation-timing-function: ease-out;
+    animation-fill-mode: forwards;
+    will-change: transform;
+  }
+
+  .ken-burns-paused {
+    animation-play-state: paused;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -219,7 +255,10 @@
   .btn-motion:hover,
   .btn-motion:active,
   .card-motion:hover,
-  .footer-link-motion:hover {
+  .footer-link-motion:hover,
+  .ken-burns-active,
+  .ken-burns-active-alt {
     transform: none !important;
+    animation: none !important;
   }
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Map, MapPin, Phone } from 'lucide-react';
 import { SITE_DATA } from '@/Constants/data';
+import { PageHeroBackground } from '@/components/PageHeroBackground';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import {
@@ -21,27 +22,34 @@ export default function ContactPage() {
 
   return (
     <>
-      <section className="bg-pure-white py-14 lg:py-20 border-b border-light-outline-variant/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <HeroReveal delay={0.04} y={10}>
-            <div className="inline-flex items-center gap-3 mb-3">
-              <AccentRule mode="mount" delay={0.12} className="w-8 h-[2px]" />
-              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-light-accent-text">
-                {contactPage.eyebrow}
-              </p>
+      <section aria-label={contactPage.eyebrow}>
+        <PageHeroBackground
+          {...SITE_DATA.innerPageHeroes.contact}
+          contentClassName="py-16 lg:py-22"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <div className="max-w-3xl">
+              <HeroReveal delay={0.04} y={10}>
+                <div className="inline-flex items-center gap-3 mb-3">
+                  <AccentRule mode="mount" delay={0.12} className="w-8 h-[2px]" />
+                  <p className="text-xs font-semibold uppercase tracking-[0.06em] text-bright-orange">
+                    {contactPage.eyebrow}
+                  </p>
+                </div>
+              </HeroReveal>
+              <HeroReveal delay={0.12} y={18}>
+                <h1 className="font-display text-[36px] sm:text-[46px] lg:text-[52px] leading-[1.1] text-pure-white">
+                  {contactPage.heading}
+                </h1>
+              </HeroReveal>
+              <HeroReveal delay={0.22} y={14}>
+                <p className="mt-4 text-[16px] sm:text-[17px] leading-[1.65] text-pure-white/88 max-w-2xl">
+                  {contactPage.subheading}
+                </p>
+              </HeroReveal>
             </div>
-          </HeroReveal>
-          <HeroReveal delay={0.12} y={18}>
-            <h1 className="font-display text-[36px] sm:text-[46px] lg:text-[50px] leading-[1.1] text-deep-navy max-w-2xl">
-              {contactPage.heading}
-            </h1>
-          </HeroReveal>
-          <HeroReveal delay={0.22} y={14}>
-            <p className="mt-4 text-[16px] sm:text-[17px] leading-[1.65] text-dark-grey max-w-2xl">
-              {contactPage.subheading}
-            </p>
-          </HeroReveal>
-        </div>
+          </div>
+        </PageHeroBackground>
       </section>
 
       <section className="bg-light-surface py-14 lg:py-20">

@@ -2,9 +2,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { MapPin, Phone } from 'lucide-react';
 import { SITE_DATA } from '@/Constants/data';
+import { SocialBrandIcon } from '@/components/SocialBrandIcon';
 import { AccentRule, FadeIn, StaggerGroup, StaggerItem } from '@/components/MotionPrimitives';
 
 export function SiteFooter() {
+  const { socialHeading, socialPendingLabel, socialLinks } = SITE_DATA.footer;
+
   return (
     <footer className="bg-deep-navy text-pure-white relative overflow-hidden">
       {/* Subtle animated top orange architectural accent bar */}
@@ -19,6 +22,7 @@ export function SiteFooter() {
           <StaggerItem className="lg:col-span-4 space-y-5">
             <Link
               href="/"
+              prefetch={false}
               className="group inline-block bg-pure-white p-2.5 rounded-md transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bright-orange"
               aria-label={SITE_DATA.company.name}
             >
@@ -45,6 +49,7 @@ export function SiteFooter() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    prefetch={false}
                     className="footer-link-motion text-pure-white/80 hover:text-bright-orange"
                   >
                     {link.label}
@@ -64,6 +69,7 @@ export function SiteFooter() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    prefetch={false}
                     className="footer-link-motion text-pure-white/80 hover:text-bright-orange"
                   >
                     {link.label}
@@ -73,7 +79,7 @@ export function SiteFooter() {
             </ul>
           </StaggerItem>
 
-          {/* Contact details */}
+          {/* Contact details & social media icons */}
           <StaggerItem className="lg:col-span-3">
             <h2 className="font-body text-[15px] font-semibold text-pure-white mb-4">
               {SITE_DATA.footer.contactHeading}
@@ -102,6 +108,54 @@ export function SiteFooter() {
             <p className="mt-4 text-xs leading-5 text-pure-white/65">
               {SITE_DATA.company.serviceAreaSummary}
             </p>
+
+            {socialLinks.length > 0 && (
+              <div className="mt-6 pt-5 border-t border-pure-white/15">
+                <h3 className="font-body text-xs font-semibold uppercase tracking-[0.06em] text-pure-white/80 mb-3">
+                  {socialHeading}
+                </h3>
+                <ul className="flex flex-wrap items-center gap-2.5">
+                  {socialLinks.map((social) => {
+                    const isConfigured = social.url.trim().length > 0;
+                    if (isConfigured) {
+                      return (
+                        <li key={social.id}>
+                          <a
+                            href={social.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={social.ariaLabel}
+                            title={social.label}
+                            className="group inline-flex h-10 w-10 items-center justify-center rounded-md border border-pure-white/30 bg-pure-white/10 text-pure-white transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-bright-orange hover:bg-bright-orange hover:text-deep-navy hover:shadow-[0_6px_16px_rgba(245,130,32,0.32)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bright-orange"
+                          >
+                            <SocialBrandIcon
+                              platform={social.id}
+                              className="h-4.5 w-4.5 transition-transform duration-200 group-hover:scale-110"
+                            />
+                          </a>
+                        </li>
+                      );
+                    }
+
+                    return (
+                      <li key={social.id}>
+                        <span
+                          role="img"
+                          aria-label={`${social.label} (${socialPendingLabel})`}
+                          title={`${social.label} — ${socialPendingLabel}`}
+                          className="group inline-flex h-10 w-10 items-center justify-center rounded-md border border-pure-white/25 bg-pure-white/8 text-pure-white/75 transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-bright-orange/70 hover:bg-pure-white/14 hover:text-bright-orange cursor-default"
+                        >
+                          <SocialBrandIcon
+                            platform={social.id}
+                            className="h-4.5 w-4.5 transition-transform duration-200 group-hover:scale-105"
+                          />
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
           </StaggerItem>
         </StaggerGroup>
       </div>
@@ -119,6 +173,7 @@ export function SiteFooter() {
               <Link
                 key={link.href}
                 href={link.href}
+                prefetch={false}
                 className="hover:text-pure-white transition-colors duration-200 whitespace-nowrap"
               >
                 {link.label}

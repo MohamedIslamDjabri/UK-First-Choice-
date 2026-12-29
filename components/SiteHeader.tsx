@@ -206,6 +206,7 @@ export function SiteHeader() {
                           <Link
                             role="menuitem"
                             href={SITE_DATA.navigation.servicesOverviewHref}
+                            prefetch={false}
                             className="group flex items-center justify-between px-4 py-2.5 text-sm font-semibold text-deep-navy border-b border-light-outline-variant/60 hover:bg-light-surface-container-low hover:text-light-accent-text transition-colors"
                           >
                             <span>{SITE_DATA.navigation.servicesOverviewLabel}</span>
@@ -228,6 +229,7 @@ export function SiteHeader() {
                               <Link
                                 role="menuitem"
                                 href={`/services/${service.slug}`}
+                                prefetch={false}
                                 className={cn(
                                   'block px-4 py-2.5 text-sm transition-[background-color,color,padding-left] duration-180 hover:bg-light-surface-container-low hover:pl-5',
                                   pathname === `/services/${service.slug}`
@@ -251,6 +253,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={false}
                 className={cn(
                   'group relative py-2 text-[14px] font-semibold whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-deep-navy',
                   active

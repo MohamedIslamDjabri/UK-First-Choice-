@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { SITE_DATA, getProjectBySlug } from '@/Constants/data';
 import { SmartImage } from '@/components/SmartImage';
+import { PageHeroBackground } from '@/components/PageHeroBackground';
 import { BeforeAfterComparison } from '@/components/BeforeAfterComparison';
 import { CtaBanner } from '@/components/CtaBanner';
 import {
@@ -48,48 +49,60 @@ export default async function ProjectDetailPage({
     notFound();
   }
 
-  const { gallery } = SITE_DATA;
+  const { gallery, innerPageHeroes } = SITE_DATA;
   const relatedProjects = gallery.projects
     .filter((item) => item.slug !== project.slug)
     .slice(0, 2);
 
   return (
     <>
-      {/* Header & Hero Image */}
-      <section className="bg-pure-white pt-10 pb-12 sm:pb-16 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <HeroReveal delay={0.02} y={8}>
-            <Link
-              href="/our-work"
-              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-deep-navy hover:text-light-accent-text transition-colors mb-5"
-            >
-              <ArrowLeft
-                className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:-translate-x-1"
-                aria-hidden="true"
-              />
-              <span>{gallery.projectDetail.backLabel}</span>
-            </Link>
-          </HeroReveal>
+      {/* Full-width static photographic project hero */}
+      <section aria-label={project.title}>
+        <PageHeroBackground
+          src={project.coverImage || innerPageHeroes.projectDefaults.fallbackImage}
+          objectPosition="center 45%"
+          overlayOpacity={innerPageHeroes.projectDefaults.overlayOpacity}
+          contentClassName="py-14 lg:py-20"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <HeroReveal delay={0.02} y={8}>
+              <Link
+                href="/our-work"
+                className="group inline-flex items-center gap-1.5 text-sm font-semibold text-pure-white/85 hover:text-bright-orange transition-colors mb-5"
+              >
+                <ArrowLeft
+                  className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:-translate-x-1"
+                  aria-hidden="true"
+                />
+                <span>{gallery.projectDetail.backLabel}</span>
+              </Link>
+            </HeroReveal>
 
-          <HeroReveal delay={0.08} y={10}>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs mb-2">
-              <AccentRule mode="mount" delay={0.14} className="w-8 h-[2px]" />
-              <span className="font-semibold uppercase tracking-[0.06em] text-light-accent-text">
-                {project.entryLabel}
-              </span>
-              <span className="font-mono text-dark-grey">{project.location}</span>
-            </div>
-          </HeroReveal>
+            <HeroReveal delay={0.08} y={10}>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs mb-2.5">
+                <AccentRule mode="mount" delay={0.14} className="w-8 h-[2px]" />
+                <span className="font-semibold uppercase tracking-[0.06em] text-bright-orange">
+                  {project.entryLabel}
+                </span>
+                <span className="font-mono text-pure-white/80">{project.location}</span>
+              </div>
+            </HeroReveal>
 
-          <HeroReveal delay={0.16} y={18}>
-            <h1 className="font-display text-[34px] sm:text-[44px] lg:text-[50px] leading-[1.1] text-deep-navy max-w-3xl mb-8">
-              {project.title}
-            </h1>
-          </HeroReveal>
+            <HeroReveal delay={0.16} y={18}>
+              <h1 className="font-display text-[34px] sm:text-[44px] lg:text-[52px] leading-[1.1] text-pure-white max-w-3xl">
+                {project.title}
+              </h1>
+            </HeroReveal>
+          </div>
+        </PageHeroBackground>
+      </section>
 
+      {/* Full Cover Photograph & Scope & Execution */}
+      <section className="py-12 sm:py-16 bg-pure-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-12 sm:mb-14">
           <ImageReveal
             mode="mount"
-            delay={0.22}
+            delay={0.12}
             className="rounded-md border border-light-outline-variant bg-light-surface-container shadow-[0_12px_32px_rgba(9,38,83,0.08)]"
           >
             <ParallaxFrame offset={16} className="h-72 sm:h-96 lg:h-[500px] w-full">
@@ -97,17 +110,14 @@ export default async function ProjectDetailPage({
                 src={project.coverImage}
                 alt={project.coverAlt}
                 fill
-                priority
+                priority={false}
                 sizes="100vw"
-                className="object-cover hero-ambient-zoom"
+                className="object-cover"
               />
             </ParallaxFrame>
           </ImageReveal>
         </div>
-      </section>
 
-      {/* Scope & Execution */}
-      <section className="py-14 sm:py-16 bg-pure-white border-t border-light-outline-variant/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <FadeIn className="lg:col-span-7 space-y-5">
             <p className="text-xs font-semibold uppercase tracking-[0.06em] text-light-accent-text">

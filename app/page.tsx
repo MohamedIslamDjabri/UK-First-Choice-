@@ -8,6 +8,7 @@ import {
 } from '@/Constants/data';
 import { BrandIcon } from '@/lib/icons';
 import { SmartImage } from '@/components/SmartImage';
+import { BackgroundSlideshow } from '@/components/BackgroundSlideshow';
 import {
   AccentRule,
   FadeIn,
@@ -40,28 +41,32 @@ export default function HomePage() {
 
   return (
     <>
-      {/* 1. Hero Section */}
-      <section className="bg-pure-white pt-10 pb-14 lg:pt-14 lg:pb-20 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-6">
+      {/* 1. Hero Section — Full-width automatic background slideshow (no manual controls) */}
+      <section aria-label={home.hero.eyebrow}>
+        <BackgroundSlideshow
+          config={SITE_DATA.homeHeroSlideshow}
+          className="min-h-[540px] sm:min-h-[600px] lg:min-h-[660px] flex items-center"
+          contentClassName="py-16 lg:py-24"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <div className="max-w-3xl">
               <HeroReveal delay={0.04} y={12}>
-                <div className="inline-flex items-center gap-3 mb-3">
-                  <AccentRule mode="mount" delay={0.14} className="w-8 h-[2px]" />
-                  <p className="text-xs font-semibold uppercase tracking-[0.06em] text-light-accent-text">
+                <div className="inline-flex items-center gap-3 mb-4">
+                  <AccentRule mode="mount" delay={0.14} className="w-9 h-[2px]" />
+                  <p className="text-xs font-semibold uppercase tracking-[0.08em] text-bright-orange">
                     {home.hero.eyebrow}
                   </p>
                 </div>
               </HeroReveal>
 
               <HeroReveal delay={0.12} y={20} duration={0.62}>
-                <h1 className="font-display text-[36px] sm:text-[46px] lg:text-[52px] leading-[1.1] tracking-[-0.01em] text-deep-navy">
+                <h1 className="font-display text-[36px] sm:text-[48px] lg:text-[56px] leading-[1.08] tracking-[-0.015em] text-pure-white drop-shadow-[0_2px_12px_rgba(6,24,52,0.35)]">
                   {home.hero.headline}
                 </h1>
               </HeroReveal>
 
               <HeroReveal delay={0.24} y={16}>
-                <p className="mt-5 text-[16px] sm:text-[17px] leading-[1.65] text-dark-grey max-w-xl">
+                <p className="mt-5 text-[16px] sm:text-[18px] leading-[1.65] text-pure-white/90 max-w-2xl">
                   {home.hero.subheading}
                 </p>
               </HeroReveal>
@@ -70,7 +75,7 @@ export default function HomePage() {
                 <HeroReveal delay={0.34} y={12}>
                   <Link
                     href={home.hero.primaryCtaHref}
-                    className="btn-motion group inline-flex items-center justify-center gap-2 bg-bright-orange hover:bg-bright-orange-hover text-deep-navy font-semibold text-[15px] px-6 py-3 rounded shadow-[0_4px_14px_rgba(245,130,32,0.24)] hover:shadow-[0_8px_22px_rgba(245,130,32,0.34)] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-navy"
+                    className="btn-motion group inline-flex items-center justify-center gap-2 bg-bright-orange hover:bg-bright-orange-hover text-deep-navy font-semibold text-[15px] px-6 py-3.5 rounded shadow-[0_6px_18px_rgba(245,130,32,0.32)] hover:shadow-[0_10px_26px_rgba(245,130,32,0.42)] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pure-white"
                   >
                     <span>{home.hero.primaryCtaLabel}</span>
                     <ArrowRight
@@ -83,47 +88,30 @@ export default function HomePage() {
                 <HeroReveal delay={0.42} y={12}>
                   <Link
                     href={home.hero.secondaryCtaHref}
-                    className="btn-motion inline-flex items-center justify-center bg-deep-navy hover:bg-deep-navy-dark text-pure-white font-semibold text-[15px] px-6 py-3 rounded shadow-[0_4px_14px_rgba(9,38,83,0.14)] hover:shadow-[0_8px_20px_rgba(9,38,83,0.22)] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bright-orange"
+                    className="btn-motion inline-flex items-center justify-center bg-pure-white/12 hover:bg-pure-white/22 border border-pure-white/40 text-pure-white backdrop-blur-sm font-semibold text-[15px] px-6 py-3.5 rounded whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bright-orange"
                   >
                     {home.hero.secondaryCtaLabel}
                   </Link>
                 </HeroReveal>
               </div>
-            </div>
 
-            <div className="lg:col-span-6">
-              <ImageReveal
-                mode="mount"
-                delay={0.18}
-                className="rounded-md border border-light-outline-variant bg-light-surface-container shadow-[0_12px_34px_rgba(9,38,83,0.08)]"
+              <HeroReveal
+                delay={0.5}
+                y={8}
+                className="mt-10 pt-5 border-t border-pure-white/20 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-pure-white/85"
               >
-                <ParallaxFrame offset={14} className="h-72 sm:h-96 lg:h-[420px] w-full">
-                  <SmartImage
-                    src={home.hero.image}
-                    alt={home.hero.imageAlt}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover hero-ambient-zoom"
-                  />
-                </ParallaxFrame>
-                <HeroReveal
-                  delay={0.42}
-                  y={8}
-                  className="bg-deep-navy text-pure-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-[13px] relative"
+                <span className="font-medium">{home.hero.captionLeft}</span>
+                <a
+                  href={company.phoneHref}
+                  className="inline-flex items-center gap-2 font-mono font-semibold text-bright-orange hover:underline tabular-nums whitespace-nowrap"
                 >
-                  <span className="font-medium">{home.hero.captionLeft}</span>
-                  <a
-                    href={company.phoneHref}
-                    className="font-mono font-medium text-bright-orange hover:underline tabular-nums whitespace-nowrap"
-                  >
-                    {company.phoneDisplay}
-                  </a>
-                </HeroReveal>
-              </ImageReveal>
+                  <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>{company.phoneDisplay}</span>
+                </a>
+              </HeroReveal>
             </div>
           </div>
-        </div>
+        </BackgroundSlideshow>
       </section>
 
       {/* 2. Key Pillars Strip */}

@@ -107,6 +107,43 @@ export interface LegalSection {
   paragraphs: string[];
 }
 
+export interface SlideshowSlide {
+  src: string;
+  alt: string;
+  objectPosition?: string;
+}
+
+export interface SlideshowConfig {
+  id: string;
+  intervalMs: number;
+  transitionMs: number;
+  enableKenBurns: boolean;
+  zoomScale: number;
+  zoomDurationMs: number;
+  overlayOpacity: number;
+  fallbackImage: string;
+  fallbackAlt: string;
+  slides: SlideshowSlide[];
+}
+
+export interface PageHeroImageConfig {
+  src: string;
+  alt: string;
+  objectPosition?: string;
+  overlayOpacity: number;
+}
+
+export type SocialPlatform = 'facebook' | 'instagram' | 'tiktok' | 'youtube' | 'linkedin';
+
+export interface SocialLink {
+  id: SocialPlatform;
+  label: string;
+  ariaLabel: string;
+  /** Paste the verified official profile URL here to activate the clickable link. Leave blank ("") to keep as an inactive placeholder. */
+  url: string;
+  brandColor: string;
+}
+
 export interface SiteData {
   company: {
     name: string;
@@ -160,6 +197,9 @@ export interface SiteData {
     servicesHeading: string;
     servicesLinks: Array<{ label: string; href: string }>;
     contactHeading: string;
+    socialHeading: string;
+    socialPendingLabel: string;
+    socialLinks: SocialLink[];
     legalLinks: Array<{ label: string; href: string }>;
   };
   home: {
@@ -529,6 +569,26 @@ export interface SiteData {
       copiedLabel: string;
     };
   };
+  homeHeroSlideshow: SlideshowConfig;
+  innerPageHeroes: {
+    about: PageHeroImageConfig;
+    services: PageHeroImageConfig;
+    ourWork: PageHeroImageConfig;
+    testimonials: PageHeroImageConfig;
+    faqs: PageHeroImageConfig;
+    contact: PageHeroImageConfig;
+    getAQuote: PageHeroImageConfig;
+    serviceDefaults: {
+      overlayOpacity: number;
+      fallbackImage: string;
+      fallbackAlt: string;
+    };
+    projectDefaults: {
+      overlayOpacity: number;
+      fallbackImage: string;
+      fallbackAlt: string;
+    };
+  };
 }
 
 export const SITE_DATA: SiteData = {
@@ -658,6 +718,45 @@ export const SITE_DATA: SiteData = {
       { label: "Get a Free Quote", href: "/get-a-quote" },
     ],
     contactHeading: "Contact Details",
+    socialHeading: "Follow Us",
+    socialPendingLabel: "Profile link coming soon",
+    socialLinks: [
+      {
+        id: "facebook",
+        label: "Facebook",
+        ariaLabel: "Visit UK’s First Choice Property Solutions on Facebook",
+        url: "",
+        brandColor: "#1877F2",
+      },
+      {
+        id: "instagram",
+        label: "Instagram",
+        ariaLabel: "Visit UK’s First Choice Property Solutions on Instagram",
+        url: "",
+        brandColor: "#E4405F",
+      },
+      {
+        id: "tiktok",
+        label: "TikTok",
+        ariaLabel: "Visit UK’s First Choice Property Solutions on TikTok",
+        url: "",
+        brandColor: "#FFFFFF",
+      },
+      {
+        id: "youtube",
+        label: "YouTube",
+        ariaLabel: "Visit UK’s First Choice Property Solutions on YouTube",
+        url: "",
+        brandColor: "#FF0000",
+      },
+      {
+        id: "linkedin",
+        label: "LinkedIn",
+        ariaLabel: "Visit UK’s First Choice Property Solutions on LinkedIn",
+        url: "",
+        brandColor: "#0A66C2",
+      },
+    ],
     legalLinks: [
       { label: "Privacy Policy", href: "/privacy-policy" },
       { label: "Terms & Conditions", href: "/terms" },
@@ -2038,6 +2137,104 @@ export const SITE_DATA: SiteData = {
         "We could not submit your booking request just now. Please try again or call +44 7466 265541 directly.",
       copySummaryLabel: "Copy Booking Summary",
       copiedLabel: "Copied",
+    },
+  },
+  homeHeroSlideshow: {
+    id: "home-hero-slideshow",
+    intervalMs: 5000,
+    transitionMs: 1300,
+    enableKenBurns: true,
+    zoomScale: 1.08,
+    zoomDurationMs: 6800,
+    overlayOpacity: 0.72,
+    fallbackImage: "/images/slide-residential-slate.jpg",
+    fallbackAlt:
+      "Detached Welsh stone and brick home in Cardiff with a dark natural slate roof and lead chimney flashing",
+    slides: [
+      {
+        src: "/images/slide-residential-slate.jpg",
+        alt: "Beautiful detached Welsh stone and red brick home in Cardiff with a newly installed dark natural slate roof and lead chimney flashing",
+        objectPosition: "center 42%",
+      },
+      {
+        src: "/images/slide-roof-installation.jpg",
+        alt: "Modern pitched roof installation showing freshly laid natural slate tiles, timber battens, breathable membrane, and brick chimney flashing",
+        objectPosition: "center 44%",
+      },
+      {
+        src: "/images/slide-roofers-working.jpg",
+        alt: "Two professional roofers in helmets and harnesses installing slate roof tiles with scaffolding overlooking Welsh hills",
+        objectPosition: "center 34%",
+      },
+      {
+        src: "/images/slide-exterior-renovation.jpg",
+        alt: "Renovated UK semi-detached property exterior featuring a new slate roof, charcoal fascias, soffits, guttering, and repointed chimney",
+        objectPosition: "center 45%",
+      },
+      {
+        src: "/images/slide-loft-dormer.jpg",
+        alt: "Contemporary rear dormer loft conversion and ground-floor brick extension overlooking a neat British residential garden at dusk",
+        objectPosition: "center 48%",
+      },
+      {
+        src: "/images/slide-flat-roof-detail.jpg",
+        alt: "Modern flat EPDM roof extension with a glass pyramid rooflight adjoining a traditional pitched natural slate roof at dusk",
+        objectPosition: "center 50%",
+      },
+    ],
+  },
+  innerPageHeroes: {
+    about: {
+      src: "/images/slide-roofers-working.jpg",
+      alt: "Professional roofers laying natural slate tiles on a pitched residential roof overlooking Welsh hills",
+      objectPosition: "center 35%",
+      overlayOpacity: 0.74,
+    },
+    services: {
+      src: "/images/slide-roof-installation.jpg",
+      alt: "Pitched roof installation showcasing natural slate tiling, timber battens, breathable membrane, and lead chimney flashing",
+      objectPosition: "center 44%",
+      overlayOpacity: 0.74,
+    },
+    ourWork: {
+      src: "/images/slide-loft-dormer.jpg",
+      alt: "Completed rear dormer loft conversion and ground-floor extension lit warmly overlooking a residential garden at dusk",
+      objectPosition: "center 48%",
+      overlayOpacity: 0.72,
+    },
+    testimonials: {
+      src: "/images/slide-residential-slate.jpg",
+      alt: "Detached Welsh stone and brick Cardiff home featuring a new dark slate roof",
+      objectPosition: "center 42%",
+      overlayOpacity: 0.75,
+    },
+    faqs: {
+      src: "/images/services-hero-terraced.jpg",
+      alt: "Traditional South Wales terraced housing rooftops with slate tiles and brick chimneys",
+      objectPosition: "center 45%",
+      overlayOpacity: 0.78,
+    },
+    contact: {
+      src: "/images/contact-roofer-inspection.jpg",
+      alt: "Professional roofing inspector in a navy jacket checking the slate roof, chimney, and guttering of a traditional UK red-brick residential home",
+      objectPosition: "center 32%",
+      overlayOpacity: 0.72,
+    },
+    getAQuote: {
+      src: "/images/slide-flat-roof-detail.jpg",
+      alt: "Modern flat roof extension with a glass pyramid rooflight meeting a pitched slate roof at dusk",
+      objectPosition: "center 50%",
+      overlayOpacity: 0.74,
+    },
+    serviceDefaults: {
+      overlayOpacity: 0.75,
+      fallbackImage: "/images/roofing-slate-chimney.jpg",
+      fallbackAlt: "Completed pitched slate roof and lead chimney flashing",
+    },
+    projectDefaults: {
+      overlayOpacity: 0.74,
+      fallbackImage: "/images/project-slate-roof.jpg",
+      fallbackAlt: "Completed residential slate roofing project in Cardiff",
     },
   },
 };
